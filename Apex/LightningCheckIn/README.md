@@ -1,18 +1,42 @@
-# Salesforce DX Project: Next Steps
+# Lightning Check-In Component
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+A Salesforce Lightning Web Component that displays opportunity details when invoked from Geopointe actions. Features include:
 
-## How Do You Plan to Deploy Your Changes?
+- **Dynamic Record Display**: Shows opportunity information based on Account Record ID
+- **Multi-Opportunity Navigation**: Navigate through multiple related opportunities with arrow buttons and keyboard shortcuts
+- **AI Summary Section**: Displays AI-generated next steps and recommendations
+- **Mobile-First Design**: Responsive design with touch gesture support
+- **Sticky Footer**: Always-visible Check In button
 
-Do you want to deploy a set of changes, or create a self-contained application? Choose a [development model](https://developer.salesforce.com/tools/vscode/en/user-guide/development-models).
+## Features
 
-## Configure Your Salesforce DX Project
+- Opportunity data display with navigation controls
+- AI-powered next steps summary
+- Responsive design for mobile and desktop
+- Salesforce security and best practices
+- Touch and keyboard navigation support
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
+## Setup
 
-## Read All About It
+1. Deploy the Lightning Web Component to your Salesforce org
+2. Configure Geopointe action to pass Account Record ID
+3. Add the component to relevant page layouts
 
-- [Salesforce Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
+## Files Structure
+
+- `force-app/main/default/lwc/mapDataDisplay/` - Main LWC component
+- `force-app/main/default/classes/OpportunityController.cls` - Apex controller
+- `scripts/` - Utility scripts for development
+- `config/` - Salesforce project configuration
+
+## Development
+
+This project uses:
+- Lightning Web Components (LWC)
+- Salesforce CLI
+- ESLint for code quality
+- Prettier for code formatting
+
+## License
+
+Private repository for Lightning Check-In component development.
