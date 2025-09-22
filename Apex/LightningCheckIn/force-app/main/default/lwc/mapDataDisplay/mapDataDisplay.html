@@ -1,0 +1,204 @@
+<template>
+    <!-- Opportunity Header with Navigation -->
+    <div class="slds-page-header">
+        <div class="slds-page-header__row">
+            <div class="slds-page-header__col-title">
+                <div class="slds-media">
+                    <div class="slds-media__figure">
+                        <lightning-icon icon-name="standard:opportunity" size="large" class="opportunity-icon"></lightning-icon>
+                    </div>
+                    <div class="slds-media__body">
+                        <h1 class="slds-page-header__title slds-p-right_x-small">{displayTitle}</h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Arrows -->
+            <template if:true={hasMultipleOpportunities}>
+                <div class="slds-page-header__col-controls">
+                    <div class="slds-button-group" role="group">
+                        <lightning-button
+                            variant="neutral"
+                            size="medium"
+                            class="nav-button-header"
+                            icon-name="utility:chevronleft"
+                            onclick={navigatePrevious}
+                            disabled={isFirstOpportunity}
+                            title="Previous Opportunity (Left Arrow Key)"
+                            aria-label="Previous Opportunity">
+                        </lightning-button>
+                        <lightning-button
+                            variant="neutral"
+                            size="medium"
+                            class="nav-button-header"
+                            icon-name="utility:chevronright"
+                            onclick={navigateNext}
+                            disabled={isLastOpportunity}
+                            title="Next Opportunity (Right Arrow Key)"
+                            aria-label="Next Opportunity">
+                        </lightning-button>
+                    </div>
+                    <div class="slds-m-top_small slds-text-align_center">
+                        <span class="slds-text-body_small slds-text-color_weak opportunity-counter-header">
+                            {opportunityCounter}
+                        </span>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+
+    <!-- Highlights Section -->
+    <template if:true={hasOpportunity}>
+        <div class="slds-p-horizontal_medium slds-p-vertical_small highlights-container">
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label highlight-label">Account Name</label>
+                        <div class="slds-form-element__control">
+                            <lightning-formatted-text value={accountName} class="highlight-value"></lightning-formatted-text>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label highlight-label">Close Date</label>
+                        <div class="slds-form-element__control">
+                            <lightning-formatted-text value={formattedCloseDate} class="highlight-value"></lightning-formatted-text>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label highlight-label">Amount</label>
+                        <div class="slds-form-element__control">
+                            <lightning-formatted-text value={formattedAmount} class="highlight-value"></lightning-formatted-text>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label highlight-label">Opportunity Owner</label>
+                        <div class="slds-form-element__control">
+                            <lightning-formatted-text value={opportunityOwner} class="highlight-value"></lightning-formatted-text>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                    <div class="slds-form-element">
+                        <label class="slds-form-element__label highlight-label">Stage</label>
+                        <div class="slds-form-element__control">
+                            <lightning-badge
+                                label={opportunityStage}
+                                variant="success"
+                                class="highlight-value">
+                            </lightning-badge>
+                        </div>
+                    </div>
+                </div>
+                <template if:true={opportunityProbability}>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                        <div class="slds-form-element">
+                            <label class="slds-form-element__label highlight-label">Probability (%)</label>
+                            <div class="slds-form-element__control">
+                                <lightning-formatted-number value={opportunityProbability} maximum-fraction-digits="0" class="highlight-value"></lightning-formatted-number>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </template>
+
+    <!-- AI Summary Section -->
+    <template if:true={hasOpportunity}>
+        <div class="slds-p-horizontal_medium slds-p-vertical_medium ai-summary-section">
+            <div class="slds-card">
+                <div class="slds-card__header slds-grid">
+                    <div class="slds-media slds-media_center">
+                        <div class="slds-media__figure">
+                            <lightning-icon icon-name="utility:knowledge_base" size="small" class="ai-summary-icon"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <h3 class="slds-text-heading_small ai-summary-title">AI Next Steps Summary</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-card__body slds-card__body_inner">
+                    <div class="slds-text-body_regular ai-summary-content">
+                        <p><strong>Sample AI Summary:</strong></p>
+                        <p>Based on recent activities and tasks related to this opportunity, here are the recommended next steps:</p>
+                        <ul class="slds-list_dotted">
+                            <li><strong>Follow up on proposal:</strong> Schedule a call with the client to discuss the proposal sent on 9/15/2025. They mentioned needing clarification on pricing structure and implementation timeline.</li>
+                            <li><strong>Technical review meeting:</strong> Coordinate with engineering team for product demo scheduled for 9/25/2025. Prepare comparison matrix highlighting competitive advantages.</li>
+                            <li><strong>Contract review:</strong> Legal team to review final contract terms by 9/22/2025. Flag any potential redlines or negotiation points.</li>
+                            <li><strong>Implementation planning:</strong> Begin resource allocation discussion for Q4 implementation if deal closes this month.</li>
+                        </ul>
+                        <p class="slds-m-top_small">
+                            <em>💡 <strong>Priority:</strong> High - Client decision expected within 2 weeks</em>
+                        </p>
+                        <p class="slds-m-top_small slds-text-color_weak">
+                            <em>This summary is generated based on related tasks, events, and email activities. Last updated: 9/21/2025</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+        <div class="slds-p-around_medium" tabindex="0" role="application" aria-label="Opportunity Viewer">
+
+            <!-- Loading State -->
+            <template if:true={isLoading}>
+                <div class="slds-text-align_center slds-p-around_large">
+                    <lightning-spinner alternative-text="Loading opportunity data..." size="medium"></lightning-spinner>
+                    <p class="slds-m-top_medium">Loading opportunity information...</p>
+                </div>
+            </template>
+
+            <!-- Error State -->
+            <template if:true={hasError}>
+                <div class="slds-box slds-theme_error">
+                    <div class="slds-media">
+                        <div class="slds-media__body">
+                            <h3 class="slds-text-heading_medium slds-text-color_error">Error Loading Data</h3>
+                            <p class="slds-text-body_regular">{errorMessage}</p>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+
+            <!-- No Opportunity State -->
+            <template if:false={hasOpportunity}>
+                <template if:false={isLoading}>
+                    <div class="slds-box slds-theme_warning">
+                        <div class="slds-media">
+                            <div class="slds-media__body">
+                                <h3 class="slds-text-heading_medium slds-text-color_warning">No Related Opportunities</h3>
+                                <p class="slds-text-body_regular">
+                                    This account does not have any related opportunities.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+        </div>
+
+        <!-- Sticky Footer with Check In Button -->
+        <div class="sticky-footer">
+            <div class="slds-p-horizontal_medium slds-p-vertical_medium">
+                <div class="slds-text-align_center">
+                    <lightning-button
+                        variant="brand"
+                        label="Check In"
+                        size="large"
+                        class="checkin-button"
+                        onclick={handleCheckIn}
+                        title="Check In">
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+</template>
